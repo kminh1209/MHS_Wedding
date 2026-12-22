@@ -270,3 +270,11 @@
 - WARNING 5건 모두 시각적/UX 영향 미미 또는 의도된 디자인 결정으로 판단됨.
 - Placeholder 6개는 사용자 입력 대기 항목이며 frontend-developer summary에 명확히 안내됨.
 - **결론: PASS — 운영 배포 가능 상태.** 사용자가 위 placeholder를 채우면 즉시 라이브 가능.
+
+## 2026-12-22 요청 범위 재검증
+
+- 갤러리 manifest의 사진 14장 파일 존재 및 로드 확인, 브라우저에서 격자 배치와 lightbox 열기 확인.
+- 마음 전하실 곳: 양가 각 3명씩 표시, 미입력 계좌 버튼은 비활성 상태 확인.
+- `images/thumnail.jpg`: 1200×630 JPEG, 로컬 HTTP 요청 200 확인. OG/Twitter 메타는 GitHub Pages 절대 URL로 설정.
+- `node --check script.js` 통과. 공개 OG 크롤러의 캐시/배포 후 미리보기는 아직 확인하지 않음.
+- 이 재검증은 위 요청 범위에 한정되며, 기존 갤러리·계좌·공유 미리보기 결과를 대체함.

@@ -14,12 +14,9 @@ wedding-invitation-letter/
 ├── index.html          # 382 lines — 시멘틱 HTML, 10개 섹션 + 모달/토스트/캔버스
 ├── style.css           # 1,204 lines — :root 토큰, 섹션별 패턴, reduced-motion 분기
 ├── script.js           # 668 lines — vanilla, 11개 setup* 모듈
-├── images/             # 9장 (image-artist 산출물 그대로 사용)
-│   ├── hero-illustration.png
-│   ├── floral-divider.png
-│   ├── floral-corner.png
-│ ├── gallery/ (Main Image.png, photo-01~04.png, photos.json)
-│   └── og-thumbnail.png
+├── images/
+│   └── thumnail.jpg    # 공유 미리보기, 1200×630
+├── gallery/            # MainImage.jpg, 웨딩 사진, photos.json
 └── _workspace/
     └── 05_frontend-developer_summary.md  (이 파일)
 ```
@@ -48,8 +45,8 @@ wedding-invitation-letter/
 | 2-5 | Gallery 첫 슬라이드 blur(4px→0) + scale(1.03→1.0) reveal | ✅ 완전 구현 | `style.css` .first-reveal (L529~L546), `script.js` setupReveal (L62) |
 | 2-6 | Venue/Account/RSVP/Guestbook/Share 공통 fade-up | ✅ 완전 구현 | `style.css` .reveal (L173~L181) |
 | 3-1 | D-day 카운트업 (0 → diff, 1400ms easeOutCubic) + aria-live | ✅ 완전 구현 | `script.js` countUp (L237~L245) |
-| 3-2 | 갤러리 스와이프 (touch threshold 50px, drag follow, snap, 자동 5s, 사용자 인터랙션 시 10s 일시정지, viewport gating) | ✅ 완전 구현 + 키보드 ←/→ + 화살표 버튼 | `script.js` setupGallery (L249~L341) |
-| 3-3 | 계좌 복사 + sage 체크마크 swap + 토스트 + clipboard 폴백 | ✅ 완전 구현 (6개 버튼, execCommand 폴백) | `script.js` setupCopy/showToast (L417~L460), `style.css` .copy-btn (L728~L758) |
+| 3-2 | 갤러리 격자 (manifest 순서, 반응형 모자이크, 버튼으로 lightbox 열기) | ✅ 구현, 14장 표시 및 이미지 로드 확인 | `script.js` loadGalleryImages/setupGallery |
+| 3-3 | 양가 계좌 안내 아코디언 | ✅ 6명 안내 UI, 계좌번호 미입력 상태라 버튼 비활성화 | `index.html` `#account`, `style.css` `.acc-group` |
 | 3-4 | Smooth scroll | ✅ 구현 (CSS scroll-behavior: smooth, reduced-motion에서 auto) | `style.css` html (L52, L1183) |
 | §5 | CSS 변수 토큰 (--ease-*, --dur-*, --stagger-*) | ✅ 완전 구현 (motion-spec §5 전부 :root에 동기화) | `style.css` :root (L9~L48) |
 | 글로벌 | prefers-reduced-motion 분기 | ✅ 완전 구현 (CSS `*` 강등 + JS isReduced + 정적 SVG 4개 fallback + 페이지 reload-on-change) | `style.css` @media reduced-motion (L1175~L1204), `script.js` reducedMotion 헬퍼 (L34~L37, 각 setup에서 분기) |
@@ -79,8 +76,8 @@ wedding-invitation-letter/
 | RSVP 폼 URL | `script.js` L14 `RSVP_FORM_URL` | `''` | Tally / Google Form / FormSubmit 등 외부 폼 URL. 비어있으면 토스트 "참석 의사 폼은 준비 중입니다" 표시. |
 | 방명록 폼 URL | `script.js` L15 `GUESTBOOK_URL` | `''` | 외부 방명록 폼 URL. 비어있으면 토스트 "방명록은 준비 중입니다" 표시. |
 | BGM 음원 | `audio/bgm.mp3` | 파일 없음 | royalty-free MP3 파일을 `audio/bgm.mp3` 경로에 추가. `index.html` L23 audio 태그 src 참조. 파일 없으면 음악 토글 클릭 시 토스트로 안내. |
-| 양가 계좌번호 6개 | `index.html` L218~L286 (각 `<p class="acc-num">` + `data-copy=` 속성) | `○○은행 ○○○-○○○○-○○○○` | 6명(신랑/신랑부모/신부/신부부모) 계좌번호로 교체. data-copy 속성도 함께 변경. |
-| og:url | `index.html` L19 | `""` (빈 문자열) | 실제 배포 URL로 교체 (예: `https://your-domain.com/`). |
+| 양가 계좌번호 6개 | `index.html` `#account` | `은행/계좌번호 입력 예정`, 계좌 보기 버튼 비활성화 | 실제 계좌를 입력한 뒤 버튼에 `data-copy`를 설정하고 `disabled`를 제거. |
+| 공유 미리보기 | `images/thumnail.jpg`, `index.html` OG/Twitter 메타 | 1200×630 JPEG, GitHub Pages 절대 URL | 도메인 변경 시 OG image, `og:url`, canonical URL을 함께 갱신. |
 | 지도 UI / 대체 SDK | `index.html` `#map`, `script.js` `setupVenueMap()` | 카카오맵 SDK + 카카오맵 바로가기 폴백 | `KAKAO_JS_KEY`가 비어 있으면 카드 내부에 카카오맵 바로가기만 표시됩니다. 키를 입력하면 venue 섹션에 카카오 지도가 렌더링됩니다. |
 
 ## 5. 접근성 체크리스트
@@ -88,7 +85,7 @@ wedding-invitation-letter/
 - ✅ 모든 `<img>` alt 속성 (장식용은 `alt=""`로 시각적 노이즈 제거)
 - ✅ 시멘틱 태그: `<main>`, `<section>`, `<article>`, `<header>`, `<footer>`, `<nav>` 대체로 `aria-label`
 - ✅ 모든 `<section>` `aria-labelledby` 또는 `aria-label`
-- ✅ 모든 인터랙티브 버튼 `aria-label` (계좌 복사 6개, 음악 토글, 갤러리 nav 2개, 라이트박스 닫기, 공유 2개)
+- ✅ 갤러리 사진 버튼·계좌 안내 버튼에 명확한 라벨 (계좌 미등록 버튼은 비활성)
 - ✅ 토스트 `role="status" aria-live="polite"`
 - ✅ D-day `aria-live="polite"` (카운트업 종료 시 최종 값만 읽힘 — 매 프레임 갱신은 textContent로 비-스크린리더 동작)
 - ✅ 라이트박스 `role="dialog" aria-modal="true"` + 포커스 트랩 (close 버튼에 focus, 종료 시 prevFocus 복원)
@@ -134,8 +131,8 @@ npx http-server .
 
 1. 새 저장소 생성 후 모든 파일 push
 2. Settings → Pages → Source: `Deploy from a branch` (`main` / `(root)`)
-3. 배포 URL 확인 후 `index.html` L19 `og:url` 갱신 + `script.js` L19 `SHARE_IMAGE` 자동 계산됨
-4. 카카오톡 공유 시 미리보기는 og:image (images/og-thumbnail.png) 자동 노출
+3. 현재 배포 URL은 `https://kminh1209.github.io/MHS_Wedding/`; 도메인 변경 시 OG/Twitter/canonical 값을 함께 갱신
+4. 공유 미리보기는 `images/thumnail.jpg` (1200×630) 사용
 
 ### Netlify / Vercel
 
@@ -148,14 +145,14 @@ npx http-server .
 
 ## 8. 테스트 체크리스트 (invitation-qa로 인계)
 
-- [ ] iPhone Safari 14+ : Hero step-in, 꽃잎 파티클, 갤러리 스와이프
+- [ ] iPhone Safari 14+ : Hero step-in, 꽃잎 파티클, 격자 갤러리와 lightbox
 - [ ] Android Chrome 최신 : 핀치 줌, 햅틱
 - [ ] 데스크톱 Chrome/Safari : max-width 480px 카드 + 좌우 그라디언트 여백
 - [ ] 시스템 설정에서 "동작 줄이기" ON → 페이지 reload → 파티클·메시·ken-burns 모두 정지, 정적 SVG 꽃잎 4개 표시 확인
-- [ ] 계좌 복사 6개 모두 동작 (HTTPS / file:// 양쪽 폴백 검증)
+- [ ] 실제 계좌번호 입력 후 계좌 보기/복사 동작 확인
 - [ ] 갤러리 ←/→ 키보드 / 자동 5s / 인터랙션 시 10s 일시정지
 - [ ] D-day 숫자 카운트업 (오늘 기준 2026-10-17까지 일수)
-- [ ] og:image 카카오톡 공유 미리보기 (실제 배포 URL 필요)
+- [ ] 배포 후 og:image 카카오톡 공유 미리보기 확인
 - [ ] Lighthouse Mobile ≥ 85 (Performance / Accessibility / Best Practices / SEO)
 
 ## 9. 변경 이력 / 협의 사항

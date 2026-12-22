@@ -23,7 +23,7 @@
   };
   const SHARE_TITLE      = '강민혁 ♡ 김혜수 결혼합니다';
   const SHARE_DESC       = '2027년 2월 20일 토요일 오후 12시 30분\n용인 페이지웨딩 클래식홀 6F';
-  const SHARE_IMAGE      = location.origin + location.pathname.replace(/\/[^/]*$/, '/') + 'images/og-thumbnail.png';
+  const SHARE_IMAGE      = new URL('images/thumnail.jpg', location.href).href;
   const TARGET_DATE_STR  = '2027-02-20';
   const TARGET_HOUR      = 12;
   const TARGET_MINUTE    = 30;
@@ -140,7 +140,7 @@
     targets.forEach(el => io.observe(el));
 
     // 갤러리 첫 슬라이드 blur reveal
-    const firstSlide = $('.gallery-slide:first-child');
+    const firstSlide = $('.gallery-item:first-child');
     if (firstSlide) firstSlide.classList.add('first-reveal');
   }
 
@@ -284,13 +284,12 @@
   }
 
   // ---------------------------------------------------------
-  // 6. Gallery: swipe + nav + dots + auto-play (motion §3-2)
+  // 6. Gallery: masonry grid + lightbox
   // ---------------------------------------------------------
   let galleryAPI = null;
   async function loadGalleryImages() {
-    const track = $('#gallery-track');
-    const dots = $('#gallery-dots');
-    if (!track || !dots) return;
+    const grid = $('#gallery-grid');
+    if (!grid) return;
 
     const response = await fetch('gallery/photos.json');
     if (!response.ok) {
@@ -314,115 +313,44 @@
       throw new Error('gallery/photos.json에 지원하지 않는 이미지 파일명 또는 중복된 Main Image가 있습니다.');
     }
 
-    for (let i = photos.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [photos[i], photos[j]] = [photos[j], photos[i]];
-    }
-
     const filenames = [manifest.mainImage, ...photos];
-    track.replaceChildren();
-    dots.replaceChildren();
+    grid.replaceChildren();
     filenames.forEach((filename, index) => {
-      const slide = document.createElement('li');
-      slide.className = 'gallery-slide';
-      slide.setAttribute('aria-label', `사진 ${index + 1} / ${filenames.length}`);
+      const item = document.createElement('li');
+      item.className = 'gallery-item';
 
+      const button = document.createElement('button');
+      button.className = 'gallery-photo';
+      button.type = 'button';
+      button.setAttribute('aria-label', `웨딩 사진 ${index + 1} 크게 보기`);
       const image = document.createElement('img');
       image.src = `gallery/${encodeURIComponent(filename)}`;
-      image.alt = index === 0 ? '메인 웨딩 사진' : `웨딩 사진 ${index + 1}`;
+      image.alt = `웨딩 사진 ${index + 1}`;
       image.loading = index === 0 ? 'eager' : 'lazy';
       image.addEventListener('error', () => {
         console.error(`갤러리 사진을 불러오지 못했습니다: gallery/${filename}`);
         showToast('갤러리 사진을 불러오지 못했습니다');
       }, { once: true });
-      slide.append(image);
-      track.append(slide);
-
-      dots.append(document.createElement('li'));
+      button.append(image);
+      item.append(button);
+      grid.append(item);
     });
   }
 
   function setupGallery() {
     const stage = $('.gallery-stage');
-    const track = $('#gallery-track');
-    if (!stage || !track) return;
-    const slides = $$('.gallery-slide', track);
-    const dots   = $$('#gallery-dots li');
-    const prev   = $('.gallery-prev');
-    const next   = $('.gallery-next');
-    const N = slides.length;
+    const grid = $('#gallery-grid');
+    if (!stage || !grid) return;
+    const images = $$('.gallery-item img', grid);
+    const N = images.length;
     if (!N) {
       stage.hidden = true;
-      const dotsContainer = $('#gallery-dots');
-      if (dotsContainer) dotsContainer.hidden = true;
       return;
     }
-    let idx = 0;
-    let dragX = 0;
-    let dragStartX = 0;
-    let dragging = false;
-
-    function show(i, withTransition = true) {
-      idx = ((i % N) + N) % N;
-      track.style.transition = withTransition ? '' : 'none';
-      track.style.transform = `translateX(-${idx * 100}%)`;
-      dots.forEach((d, k) => d.classList.toggle('active', k === idx));
-      slides.forEach((s, k) => {
-        s.setAttribute('aria-hidden', k === idx ? 'false' : 'true');
-        if (k === idx) {
-          const image = $('img', s);
-          if (image) image.loading = 'eager';
-        }
-      });
-    }
-    // Touch events
-    track.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      dragging = true;
-      dragStartX = e.touches[0].clientX;
-      dragX = 0;
-      track.style.transition = 'none';
-    }, { passive: true });
-
-    track.addEventListener('touchmove', (e) => {
-      if (!dragging) return;
-      dragX = e.touches[0].clientX - dragStartX;
-      const w = stage.clientWidth || 1;
-      track.style.transform = `translateX(calc(-${idx * 100}% + ${dragX}px))`;
-    }, { passive: true });
-
-    track.addEventListener('touchend', () => {
-      if (!dragging) return;
-      dragging = false;
-      track.style.transition = '';
-      const threshold = 50;
-      if (dragX > threshold) { show(idx - 1); haptic(8); }
-      else if (dragX < -threshold) { show(idx + 1); haptic(8); }
-      else { show(idx); }
+    images.forEach((image, index) => {
+      image.closest('.gallery-photo')?.addEventListener('click', () => openLightbox(index));
     });
-
-    // Click navigation
-    prev?.addEventListener('click', () => { show(idx - 1); haptic(8); });
-    next?.addEventListener('click', () => { show(idx + 1); haptic(8); });
-
-    // Click slide → lightbox
-    slides.forEach((slide, i) => {
-      const img = $('img', slide);
-      img?.addEventListener('click', () => {
-        if (Math.abs(dragX) > 5) return; // 스와이프 후 클릭 무시
-        openLightbox(i);
-      });
-    });
-
-    // Keyboard
-    stage.tabIndex = 0;
-    stage.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft')  { show(idx - 1); haptic(8); }
-      if (e.key === 'ArrowRight') { show(idx + 1); haptic(8); }
-    });
-
-    show(0);
-    galleryAPI = { show, count: N };
+    galleryAPI = { count: N };
   }
 
   // ---------------------------------------------------------
@@ -435,7 +363,7 @@
     const close = $('#lightbox-close');
     if (!lb || !img || !close) return;
 
-    const slides = $$('.gallery-slide img');
+    const slides = $$('.gallery-item img');
     let scale = 1;
     let originX = 0, originY = 0;
     let lastDist = 0;
@@ -480,13 +408,15 @@
       if (e.key === 'Escape') closeFn();
       if (e.key === 'ArrowLeft' && galleryAPI) {
         currentIdx = (currentIdx - 1 + galleryAPI.count) % galleryAPI.count;
-        img.src = slides[currentIdx].src; reset();
-        galleryAPI.show(currentIdx);
+        img.src = slides[currentIdx].src;
+        img.alt = slides[currentIdx].alt || '';
+        reset();
       }
       if (e.key === 'ArrowRight' && galleryAPI) {
         currentIdx = (currentIdx + 1) % galleryAPI.count;
-        img.src = slides[currentIdx].src; reset();
-        galleryAPI.show(currentIdx);
+        img.src = slides[currentIdx].src;
+        img.alt = slides[currentIdx].alt || '';
+        reset();
       }
     });
 

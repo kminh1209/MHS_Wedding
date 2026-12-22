@@ -12,15 +12,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="강민혁 ♡ 김혜수 결혼합니다">
   <meta property="og:description" content="2027년 2월 20일 토요일 오후 12시 30분 · 용인 페이지웨딩 클래식홀 6F">
-  <meta property="og:image" content="images/thumbnail.png">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="800">
-  <meta property="og:url" content="">
+  <meta property="og:image" content="https://kminh1209.github.io/MHS_Wedding/images/thumnail.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="강민혁과 김혜수의 웨딩 사진">
+  <meta property="og:url" content="https://kminh1209.github.io/MHS_Wedding/">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="강민혁 ♡ 김혜수 결혼합니다">
   <meta name="twitter:description" content="2027년 2월 20일 토요일 오후 12시 30분 · 용인 페이지웨딩 클래식홀 6F">
-  <meta name="twitter:image" content="images/thumbnail.png">
+  <meta name="twitter:image" content="https://kminh1209.github.io/MHS_Wedding/images/thumnail.jpg">
+  <link rel="canonical" href="https://kminh1209.github.io/MHS_Wedding/">
 
   <!-- Fonts (Google Fonts CDN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,25 +164,12 @@
 
     <!-- 5. GALLERY -->
     <section class="section gallery-section reveal" id="gallery" aria-labelledby="gallery-heading">
-      <p class="section-eyebrow en">OUR MOMENTS</p>
-      <h2 class="section-title" id="gallery-heading">우리의 순간</h2>
-      <p class="gallery-message">
-        함께 걸어온 시간들,<br>
-        그 안에 담긴 마음을<br>
-        나누고 싶습니다.
-      </p>
+      <h2 class="section-title" id="gallery-heading">갤러리</h2>
 
-      <div class="gallery-stage" role="region" aria-label="사진 갤러리" aria-roledescription="carousel">
-        <ul class="gallery-track" id="gallery-track"></ul>
-        <button class="gallery-nav gallery-prev" type="button" aria-label="이전 사진">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="gallery-nav gallery-next" type="button" aria-label="다음 사진">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+      <div class="gallery-stage" role="region" aria-label="웨딩 사진 갤러리">
+        <ul class="gallery-grid" id="gallery-grid"></ul>
       </div>
-      <ol class="gallery-dots" id="gallery-dots" aria-hidden="true"></ol>
-      <p class="gallery-hint">사진을 누르면 크게 볼 수 있어요</p>
+      <p class="gallery-hint">클릭하면 이미지를 크게 보실 수 있습니다.</p>
     </section>
 
     <!-- 6. VENUE -->
@@ -217,31 +207,25 @@
       </div>
     </section>
 
-    <!-- 7. ACCOUNT
+    <!-- 7. ACCOUNT -->
     <section class="section account reveal" id="account" aria-labelledby="account-heading">
-      <div class="corner-deco corner-deco-flip doodle-sprig" aria-hidden="true">
-        <span>✿</span><span>❀</span><span>✦</span>
-      </div>
-      <p class="section-eyebrow en">WITH HEART</p>
       <h2 class="section-title" id="account-heading">마음 전하실 곳</h2>
       <p class="account-message">
-        참석이 어려우신 분들을 위해<br>
-        마음 전하실 곳을 안내드립니다.<br><br>
-        따뜻한 축하의 마음,<br>
-        저희 두 사람 오래 간직하겠습니다.
+        전해주시는 따뜻한 축하의 마음을<br>
+        오래도록 간직하며<br>
+        행복한 모습으로 보답하며 살겠습니다.
       </p>
 
-      <details class="acc-group">
-        <summary>신랑측 계좌번호</summary>
+      <details class="acc-group" open>
+        <summary>신랑 측</summary>
         <ul class="acc-list">
-          placeholder: 실제 은행/계좌번호로 교체 필요 -->
-          <!-- <li>
-            <p class="acc-name">신랑 강민혁</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 강민혁" aria-label="신랑 강민혁 계좌번호 복사">
+          <li>
+            <p class="acc-name"><span>신랑</span><strong>강민혁</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="신랑 강민혁 계좌 정보 미등록">
               <span class="copy-default">
                 <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                복사
+                계좌 보기
               </span>
               <span class="copy-done" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -250,54 +234,54 @@
             </button>
           </li>
           <li>
-            <p class="acc-name">신랑 아버지 강관두</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 강관두" aria-label="강관두 계좌번호 복사">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>복사</span>
+            <p class="acc-name"><span>아버지</span><strong>강관두</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="강관두 계좌 정보 미등록">
+              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
               <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
             </button>
           </li>
           <li>
-            <p class="acc-name">신랑 어머니 이향미</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 이향미" aria-label="이향미 계좌번호 복사">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>복사</span>
+            <p class="acc-name"><span>어머니</span><strong>이향미</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="이향미 계좌 정보 미등록">
+              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
               <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
             </button>
           </li>
         </ul>
       </details>
 
-      <details class="acc-group">
-        <summary>신부측 계좌번호</summary>
+      <details class="acc-group" open>
+        <summary>신부 측</summary>
         <ul class="acc-list">
           <li>
-            <p class="acc-name">신부 김혜수</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 김혜수" aria-label="신부 김혜수 계좌번호 복사">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>복사</span>
+            <p class="acc-name"><span>신부</span><strong>김혜수</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="김혜수 계좌 정보 미등록">
+              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
               <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
             </button>
           </li>
           <li>
-            <p class="acc-name">신부 아버지 김지훈</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 김지훈" aria-label="김지훈 계좌번호 복사">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>복사</span>
+            <p class="acc-name"><span>아버지</span><strong>김지훈</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="김지훈 계좌 정보 미등록">
+              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
               <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
             </button>
           </li>
           <li>
-            <p class="acc-name">신부 어머니 이현정</p>
-            <p class="acc-num">○○은행 ○○○-○○○○-○○○○</p>
-            <button type="button" class="copy-btn" data-copy="○○은행 ○○○-○○○○-○○○○ 이현정" aria-label="이현정 계좌번호 복사">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>복사</span>
+            <p class="acc-name"><span>어머니</span><strong>이현정</strong></p>
+            <p class="acc-num">은행/계좌번호 입력 예정</p>
+            <button type="button" class="copy-btn" disabled aria-label="이현정 계좌 정보 미등록">
+              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
               <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
             </button>
           </li>
         </ul>
       </details>
-    </section> -->
+    </section>
 
     <!-- 9. GUESTBOOK -->
     <section class="section guestbook reveal" id="guestbook" aria-labelledby="guestbook-heading">

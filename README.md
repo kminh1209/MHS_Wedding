@@ -11,7 +11,7 @@
 - 모바일 우선 단일 페이지 청첩장 (`index.html` + `style.css` + `script.js`)
 - 워터컬러 보태니컬 이미지 9장 (gpt-image-2로 생성)
 - Canvas 꽃잎 파티클 · 그라디언트 메시 배경
-- D-day 카운트업 · 갤러리 스와이프 · 핀치 줌 lightbox · 음악 토글 · 계좌 복사 · 햅틱
+- D-day 카운트업 · 사진 격자 갤러리 · 핀치 줌 lightbox · 음악 토글 · 계좌 안내 · 햅틱
 - `prefers-reduced-motion` 글로벌 분기 + 정적 SVG 폴백
 - 외부 프레임워크 없는 vanilla JS — 어떤 정적 호스팅에서도 동작
 
@@ -36,9 +36,11 @@ python3 -m http.server 8000
 
 ### 갤러리 사진 추가
 
-사진 파일을 `gallery/` 폴더에 넣고 `gallery/photos.json`의 `images` 배열에 파일명을 추가하세요. `mainImage`에 지정한 파일은 항상 첫 번째로 표시되며, 나머지 사진은 페이지에 접속할 때마다 순서가 섞입니다. JPG, PNG, WebP, GIF, AVIF 이미지를 사용할 수 있습니다.
+사진 파일을 `gallery/` 폴더에 넣고 `gallery/photos.json`의 `images` 배열에 파일명을 추가하세요. `mainImage`에 지정한 파일이 첫 번째로 표시되며, 나머지는 JSON에 적힌 순서대로 격자 갤러리에 표시됩니다. JPG, PNG, WebP, GIF, AVIF 이미지를 사용할 수 있습니다.
 
 정적 호스팅에서는 브라우저가 폴더 안의 파일 목록을 자동으로 읽을 수 없어, 새 사진을 추가할 때 JSON 목록도 함께 수정해야 합니다.
+
+공유 미리보기는 `images/thumnail.jpg`를 사용합니다. 배포 도메인을 바꾸면 `index.html`의 Open Graph, Twitter, canonical URL도 새 도메인으로 업데이트하세요. 계좌번호는 실제 정보를 입력하기 전까지 안내 버튼이 비활성화되어 있습니다.
 
 ### 3. 배포
 
@@ -112,10 +114,10 @@ wedding-letter/
 │   ├── hero-illustration.png
 │   ├── floral-divider.png
 │   ├── floral-corner.png
-│   └── og-thumbnail.png
+│   └── thumnail.jpg          # 공유 미리보기 (1200×630)
 ├── gallery/                 # 갤러리 사진 및 목록
 │   ├── MainImage.jpg        # 현재 mainImage, 항상 첫 번째로 표시
-│   ├── KakaoTalk_*.jpg
+│   ├── *.jpg
 │   └── photos.json          # 나머지 사진 목록
 ├── _workspace/              # 중간 산출물 (재실행용으로 보존)
 │   ├── 01_concept-director_concept-sheet.md
