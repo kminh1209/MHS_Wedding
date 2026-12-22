@@ -15,10 +15,12 @@
   --color-muted:     #5d5d5d;
 
   /* === Typography === */
-  --font-ko-serif:   "Gowun Batang", serif;
-  --font-ko-sans:    "Pretendard", sans-serif;
-  --font-en-serif:   "Gowun Batang", serif;
-  --font-script:     "Gaegu", cursive;
+  --font-ko-serif:   "Nanum Myeongjo", serif;
+  --font-ko-sans:    "NanumSquare", sans-serif;
+  --font-ko-hand:    "NanumBarunpen", sans-serif;
+  --font-ko-title:   "Gowun Dodum", serif;
+  --font-en-serif:   "Nanum Myeongjo", serif;
+  --font-script:     "Alex Brush", cursive;
 
   /* === Layout === */
   --max-w: 430px;
@@ -49,6 +51,22 @@
   --stagger-large: 0.15s;
 }
 
+@font-face {
+  font-family: "NanumBarunpen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn-letterb.barunsoncard.com/fonts/nanum-barunpen/v2/NanumBarunpenR.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumBarunpen";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn-letterb.barunsoncard.com/fonts/nanum-barunpen/v2/NanumBarunpenB.woff2") format("woff2");
+}
+
 /* === Reset === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -62,7 +80,7 @@ html, body {
   background:
     linear-gradient(135deg, #E2D4C5 0%, #D6C4B5 50%, #C8B7A8 100%);
   color: var(--color-text);
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-hand);
   font-size: 16px;
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
@@ -160,8 +178,8 @@ body::before {
 }
 
 .section-title {
-  font-family: var(--font-ko-serif);
-  font-weight: 700;
+  font-family: var(--font-ko-title);
+  font-weight: 400;
   font-size: 22px;
   letter-spacing: 0.06em;
   color: var(--color-text);
@@ -273,7 +291,7 @@ body::before {
   margin-bottom: 22px;
 }
 .hero-name-ko {
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-sans);
   font-size: 30px;
   font-weight: 700;
   color: var(--color-text);
@@ -421,7 +439,7 @@ body::before {
   font-weight: 500;
 }
 .couple-name {
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-sans);
   font-size: 22px;
   font-weight: 700;
   color: var(--color-accent);
@@ -621,7 +639,7 @@ body::before {
    ========================================================== */
 .venue { background: var(--color-bg); }
 .venue-name {
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-sans);
   font-weight: 700;
   font-size: 18px;
   color: var(--color-text);
@@ -744,7 +762,7 @@ body::before {
   list-style: none;
   cursor: pointer;
   padding: 12px 16px;
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-hand);
   font-weight: 400;
   font-size: 16px;
   color: var(--color-text);
@@ -785,7 +803,7 @@ body::before {
 .acc-list li > .copy-btn { margin-left: 0; }
 
 .acc-name {
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-sans);
   display: flex;
   gap: 10px;
   font-size: 13.5px;
@@ -1257,7 +1275,7 @@ body::before {
 html, body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-hand);
 }
 
 body::before,
@@ -1280,7 +1298,7 @@ a { color: var(--color-text); }
 }
 
 .section-eyebrow {
-  font-family: var(--font-script);
+  font-family: var(--font-ko-sans);
   font-size: 15px;
   color: var(--color-text);
   letter-spacing: 0.12em;
@@ -1288,9 +1306,9 @@ a { color: var(--color-text); }
 }
 
 .section-title {
-  font-family: var(--font-ko-serif);
+  font-family: var(--font-ko-title);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.01em;
   margin-bottom: 24px;
 }
