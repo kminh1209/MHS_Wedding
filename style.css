@@ -15,9 +15,9 @@
   --color-muted:     #5d5d5d;
 
   /* === Typography === */
-  --font-ko-serif:   "Gowun Batang", "Noto Serif KR", serif;
-  --font-ko-sans:    "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-en-serif:   "Times New Roman", serif;
+  --font-ko-serif:   "Gowun Batang", serif;
+  --font-ko-sans:    "Pretendard", sans-serif;
+  --font-en-serif:   "Gowun Batang", serif;
   --font-script:     "Gaegu", cursive;
 
   /* === Layout === */
@@ -167,17 +167,6 @@ body::before {
   color: var(--color-text);
   margin-bottom: 32px;
 }
-
-.divider {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  margin: 28px auto;
-  opacity: 0.85;
-  mix-blend-mode: multiply;
-}
-.divider-narrow { max-width: 180px; opacity: 0.7; }
 
 .script { font-family: var(--font-script); }
 .en { font-family: var(--font-en-serif); }
@@ -472,25 +461,6 @@ body::before {
   background: var(--color-bg);
   position: relative;
 }
-.corner-deco {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 110px;
-  height: 110px;
-  opacity: 0.5;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-.corner-deco-flip {
-  left: auto;
-  right: 0;
-  top: 0;
-  transform: scaleX(-1);
-  width: 110px;
-  height: 110px;
-}
-
 .date-headline {
   font-family: var(--font-en-serif);
   font-size: 18px;
@@ -1541,48 +1511,6 @@ a { color: var(--color-text); }
   border-bottom-color: #fff;
 }
 
-.divider {
-  max-width: 220px;
-  margin: 24px auto;
-  opacity: 1;
-}
-
-.doodle-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--color-text);
-}
-
-.doodle-divider span {
-  width: 74px;
-  height: 1px;
-  background: currentColor;
-  position: relative;
-}
-
-.doodle-divider span::before,
-.doodle-divider span::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  transform: translateY(-50%);
-}
-
-.doodle-divider span::before { left: -2px; }
-.doodle-divider span::after { right: -2px; }
-
-.doodle-divider i {
-  font-style: normal;
-  font-size: 17px;
-  font-family: var(--font-script);
-}
-
 .greeting-body,
 .gallery-message,
 .account-message,
@@ -1637,31 +1565,6 @@ a { color: var(--color-text); }
   color: var(--color-text);
   font-size: 26px;
   margin: 0;
-}
-
-.corner-deco {
-  width: auto;
-  height: auto;
-  top: 20px;
-  left: 22px;
-  opacity: 1;
-  font-family: var(--font-script);
-  display: flex;
-  gap: 6px;
-  color: var(--color-text);
-  mix-blend-mode: normal;
-}
-
-.doodle-sprig span {
-  display: block;
-  font-size: 16px;
-  line-height: 1;
-}
-
-.corner-deco-flip {
-  right: 22px;
-  left: auto;
-  transform: none;
 }
 
 .date-headline {
