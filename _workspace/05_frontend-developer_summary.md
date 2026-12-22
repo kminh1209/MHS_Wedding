@@ -25,8 +25,8 @@ wedding-invitation-letter/
 
 | 항목 | 종류 | 비고 |
 |------|------|------|
-| Google Fonts CDN | `Nanum Myeongjo`, `Cormorant Garamond`, `Allura` | `<link>` 1회 로드, `display=swap` |
-| Pretendard CDN | `cdn.jsdelivr.net/gh/orioncactus/pretendard` | 보조 sans, 정보성 텍스트(주소, 계좌번호) |
+| Google Fonts CDN | `Gowun Batang`, `Gaegu` | 본문/영문 serif와 스크립트 강조 |
+| Pretendard CDN | `cdn.jsdelivr.net/gh/orioncactus/pretendard` | 정보성 sans 텍스트 |
 | Kakao JS SDK / Maps SDK | (선택) | venue 카카오맵은 `script.js`에서 동적 로드, 카카오 공유는 별도 SDK 로드 시 활성화 |
 | 애니메이션 라이브러리 | **없음** | Canvas 2D + IntersectionObserver + CSS 변수만 사용 |
 
@@ -161,7 +161,7 @@ npx http-server .
 - motion-designer 명세의 §5 토큰을 :root에 그대로 옮김 (`--ease-emphasized`, `--dur-bg-mesh` 등 14개 변수)
 - copy-writer의 모든 카피 문자열이 HTML에 정확히 사용됨 (인사말 4단락 8행, 부모 함자, 영문 보조, 토스트 메시지, 폼 라벨 등)
 - 컨셉 시트의 sections_order(10개) 순서 그대로 구현
-- typography 4종(Nanum Myeongjo / Cormorant Garamond / Allura / Pretendard) 모두 적용 — script="Allura" 클래스로 hero-eyebrow / amp / "Thank you" 스크립트 강조
+- typography 3종(Gowun Batang / Pretendard / Gaegu) 적용 — 본문·영문 serif / 정보성 sans / 스크립트 강조
 
 ---
 

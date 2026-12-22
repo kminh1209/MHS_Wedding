@@ -243,7 +243,7 @@ service cloud.firestore {
 `.claude/skills/wedding-concept-design/SKILL.md`에 큐레이션된 트렌드:
 
 - **컬러**: Dusty Rose × Sage, Warm Earth, Mocha Mousse, Inky Plum 등
-- **타이포**: Nanum Myeongjo / Noto Serif KR + Cormorant Garamond / Playfair Display + Allura(스크립트)
+- **타이포**: Gowun Batang(본문·영문 serif) + Pretendard(정보 텍스트) + Gaegu(강조)
 - **무드**: modern romantic, soft botanical, refined warmth, quiet luxury
 - **모션**: 꽃잎 파티클, 그라디언트 메시, 워터컬러 blur reveal, IntersectionObserver scroll reveal
 
@@ -274,7 +274,7 @@ service cloud.firestore {
 - **AI**: Claude Code (Opus 4.7) + 6 specialized subagents
 - **이미지 생성**: OpenAI gpt-image-2
 - **프론트엔드**: Vanilla HTML/CSS/JS (no framework)
-- **폰트**: Google Fonts (Nanum Myeongjo, Cormorant Garamond, Allura)
+- **폰트**: Gowun Batang, Pretendard, Gaegu (3종)
 - **배포**: GitHub Pages (Jekyll 비활성화)
 
 ---
