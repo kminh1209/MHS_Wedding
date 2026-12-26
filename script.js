@@ -328,11 +328,12 @@
       button.type = 'button';
       button.setAttribute('aria-label', `웨딩 사진 ${index + 1} 크게 보기`);
       const image = document.createElement('img');
-      image.src = `gallery/${encodeURIComponent(filename)}`;
       image.alt = `웨딩 사진 ${index + 1}`;
+      image.dataset.fullSrc = `gallery/${encodeURIComponent(filename)}`;
       image.loading = index === 0 ? 'eager' : 'lazy';
+      image.src = `gallery/thumbs/${encodeURIComponent(filename)}.webp`;
       image.addEventListener('error', () => {
-        console.error(`갤러리 사진을 불러오지 못했습니다: gallery/${filename}`);
+        console.error(`갤러리 사진 축소본을 불러오지 못했습니다: gallery/thumbs/${filename}.webp`);
         showToast('갤러리 사진을 불러오지 못했습니다');
       }, { once: true });
       button.append(image);
@@ -392,11 +393,16 @@
       scale = 1; originX = 0; originY = 0;
       img.style.transform = '';
     }
+    function showSlide(index) {
+      currentIdx = index;
+      const slide = slides[currentIdx];
+      img.src = slide.dataset.fullSrc || slide.src;
+      img.alt = slide.alt || '';
+      reset();
+    }
 
     function open(i) {
-      currentIdx = i;
-      img.src = slides[i].src;
-      img.alt = slides[i].alt || '';
+      showSlide(i);
       lb.hidden = false;
       requestAnimationFrame(() => lb.classList.add('is-open'));
       document.body.style.overflow = 'hidden';
@@ -420,16 +426,10 @@
       if (lb.hidden) return;
       if (e.key === 'Escape') closeFn();
       if (e.key === 'ArrowLeft' && galleryAPI) {
-        currentIdx = (currentIdx - 1 + galleryAPI.count) % galleryAPI.count;
-        img.src = slides[currentIdx].src;
-        img.alt = slides[currentIdx].alt || '';
-        reset();
+        showSlide((currentIdx - 1 + galleryAPI.count) % galleryAPI.count);
       }
       if (e.key === 'ArrowRight' && galleryAPI) {
-        currentIdx = (currentIdx + 1) % galleryAPI.count;
-        img.src = slides[currentIdx].src;
-        img.alt = slides[currentIdx].alt || '';
-        reset();
+        showSlide((currentIdx + 1) % galleryAPI.count);
       }
     });
 
