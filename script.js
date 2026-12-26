@@ -287,6 +287,7 @@
   // 6. Gallery: masonry grid + lightbox
   // ---------------------------------------------------------
   let galleryAPI = null;
+  const INITIAL_VISIBLE_PHOTOS = 8;
   async function loadGalleryImages() {
     const grid = $('#gallery-grid');
     if (!grid) return;
@@ -317,7 +318,10 @@
     grid.replaceChildren();
     filenames.forEach((filename, index) => {
       const item = document.createElement('li');
-      item.className = 'gallery-item';
+      item.className = /^side[12]\./i.test(filename)
+        ? 'gallery-item is-side-photo'
+        : 'gallery-item';
+      item.hidden = index >= INITIAL_VISIBLE_PHOTOS;
 
       const button = document.createElement('button');
       button.className = 'gallery-photo';
@@ -350,6 +354,15 @@
     images.forEach((image, index) => {
       image.closest('.gallery-photo')?.addEventListener('click', () => openLightbox(index));
     });
+    const moreButton = $('#gallery-more');
+    const hiddenItems = $$('.gallery-item[hidden]', grid);
+    if (moreButton && hiddenItems.length) {
+      moreButton.hidden = false;
+      moreButton.addEventListener('click', () => {
+        hiddenItems.forEach((item) => { item.hidden = false; });
+        moreButton.hidden = true;
+      });
+    }
     galleryAPI = { count: N };
   }
 

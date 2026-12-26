@@ -45,7 +45,7 @@ wedding-invitation-letter/
 | 2-5 | Gallery 첫 슬라이드 blur(4px→0) + scale(1.03→1.0) reveal | ✅ 완전 구현 | `style.css` .first-reveal (L529~L546), `script.js` setupReveal (L62) |
 | 2-6 | Venue/Account/RSVP/Guestbook/Share 공통 fade-up | ✅ 완전 구현 | `style.css` .reveal (L173~L181) |
 | 3-1 | D-day 카운트업 (0 → diff, 1400ms easeOutCubic) + aria-live | ✅ 완전 구현 | `script.js` countUp (L237~L245) |
-| 3-2 | 갤러리 격자 (manifest 순서, 반응형 모자이크, 버튼으로 lightbox 열기) | ✅ 구현, 14장 표시 및 이미지 로드 확인 | `script.js` loadGalleryImages/setupGallery |
+| 3-2 | 갤러리 격자 (3-2-3 순서, 가운데 side1/side2 가로 배치, 8장 우선 표시 후 더보기, 버튼으로 lightbox 열기) | ✅ 구현 | `gallery/photos.json`, `script.js` loadGalleryImages/setupGallery |
 | 3-3 | 양가 계좌 안내 아코디언 | ✅ 6명 안내 UI, 계좌번호 미입력 상태라 버튼 비활성화 | `index.html` `#account`, `style.css` `.acc-group` |
 | 3-4 | Smooth scroll | ✅ 구현 (CSS scroll-behavior: smooth, reduced-motion에서 auto) | `style.css` html (L52, L1183) |
 | §5 | CSS 변수 토큰 (--ease-*, --dur-*, --stagger-*) | ✅ 완전 구현 (motion-spec §5 전부 :root에 동기화) | `style.css` :root (L9~L48) |
