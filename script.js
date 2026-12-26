@@ -383,6 +383,7 @@
     let lastDist = 0;
     let lastTap = 0;
     let panStart = null;
+    let gestureStart = null;
     let prevFocus = null;
     let currentIdx = 0;
 
@@ -437,27 +438,21 @@
     img.addEventListener('touchstart', (e) => {
       lb.classList.add('is-zooming');
       if (e.touches.length === 2) {
+        gestureStart = null;
         const [a, b] = e.touches;
         lastDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
       } else if (e.touches.length === 1) {
-        const now = Date.now();
-        if (now - lastTap < 300) {
-          scale = scale > 1.05 ? 1 : 2.4;
-          originX = 0; originY = 0;
-          lb.classList.remove('is-zooming'); // smooth transition
-          setTransform();
-          haptic(10);
-        } else {
-          if (scale > 1) {
-            panStart = { x: e.touches[0].clientX - originX, y: e.touches[0].clientY - originY };
-          }
-        }
-        lastTap = now;
+        const touch = e.touches[0];
+        gestureStart = { x: touch.clientX, y: touch.clientY, at: Date.now() };
+        panStart = scale > 1
+          ? { x: touch.clientX - originX, y: touch.clientY - originY }
+          : null;
       }
     }, { passive: true });
 
     img.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2) {
+        gestureStart = null;
         const [a, b] = e.touches;
         const d = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
         if (lastDist > 0) {
@@ -478,6 +473,39 @@
         panStart = null;
         if (scale < 1.05) reset();
         lb.classList.remove('is-zooming');
+
+        const start = gestureStart;
+        gestureStart = null;
+        if (!start || e.changedTouches.length !== 1) return;
+
+        const touch = e.changedTouches[0];
+        const deltaX = touch.clientX - start.x;
+        const deltaY = touch.clientY - start.y;
+        const isTap = Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10 && Date.now() - start.at < 350;
+
+        if (isTap) {
+          const now = Date.now();
+          if (now - lastTap < 300) {
+            if (scale > 1.05) {
+              reset();
+            } else {
+              scale = 2.4;
+              originX = 0; originY = 0;
+              setTransform();
+            }
+            haptic(10);
+            lastTap = 0;
+          } else {
+            lastTap = now;
+          }
+        } else {
+          lastTap = 0;
+          if (scale <= 1.05 && Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2 && galleryAPI) {
+            const direction = deltaX < 0 ? 1 : -1;
+            showSlide((currentIdx + direction + galleryAPI.count) % galleryAPI.count);
+            haptic(10);
+          }
+        }
       }
     });
 

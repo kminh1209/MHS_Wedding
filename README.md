@@ -36,7 +36,7 @@ python3 -m http.server 8000
 
 ### 갤러리 사진 추가
 
-사진 파일을 `gallery/` 폴더에 넣고 `gallery/photos.json`의 `images` 배열에 파일명을 추가하세요. `mainImage`에 지정한 파일이 첫 번째로 표시되며, 나머지는 JSON에 적힌 순서대로 격자 갤러리에 표시됩니다. JPG, PNG, WebP, GIF, AVIF 이미지를 사용할 수 있습니다. 목록용 축소본을 만들려면 Pillow가 설치된 Python에서 `python tools/generate_gallery_thumbnails.py`를 실행하세요. 원본은 유지되며, 축소본은 격자에서만 쓰고 사진을 열면 원본을 보여줍니다.
+사진 파일을 `gallery/` 폴더에 넣고 `gallery/photos.json`의 `images` 배열에 파일명을 추가하세요. `mainImage`에 지정한 파일이 첫 번째로 표시되며, 나머지는 JSON에 적힌 순서대로 격자 갤러리에 표시됩니다. JPG, PNG, WebP, GIF, AVIF 이미지를 사용할 수 있습니다. 목록용 축소본을 만들려면 Pillow가 설치된 Python에서 `python tools/generate_gallery_thumbnails.py`를 실행하세요. 원본은 유지되며, 축소본은 격자에서만 쓰고 사진을 열면 원본을 보여줍니다. 확대 사진은 모바일에서 좌우로 스와이프해 넘길 수 있습니다.
 
 정적 호스팅에서는 브라우저가 폴더 안의 파일 목록을 자동으로 읽을 수 없어, 새 사진을 추가할 때 JSON 목록도 함께 수정해야 합니다.
 
