@@ -522,7 +522,7 @@
   // 7. Copy account number + toast (motion §3-3)
   // ---------------------------------------------------------
   function setupCopy() {
-    $$('.copy-btn').forEach(btn => {
+    $$('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const txt = btn.dataset.copy || '';
         let ok = false;
@@ -550,6 +550,39 @@
         } else {
           showToast('복사에 실패했습니다. 직접 선택해주세요');
         }
+      });
+    });
+
+    $$('[data-account-toggle]').forEach(btn => {
+      const account = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!account) {
+        throw new Error(`계좌 표시 영역을 찾을 수 없습니다: ${btn.getAttribute('aria-controls')}`);
+      }
+
+      const label = btn.getAttribute('aria-label').replace(/ 계좌 보기$/, '');
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') !== 'true';
+        account.disabled = !expanded;
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.setAttribute('aria-label', `${label} 계좌 ${expanded ? '숨기기' : '보기'}`);
+        btn.classList.toggle('is-expanded', expanded);
+      });
+    });
+
+    $$('.acc-group').forEach(group => {
+      group.addEventListener('toggle', () => {
+        if (group.open) return;
+
+        group.querySelectorAll('[data-account-toggle]').forEach(btn => {
+          const account = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!account) {
+            throw new Error(`계좌 표시 영역을 찾을 수 없습니다: ${btn.getAttribute('aria-controls')}`);
+          }
+          account.disabled = true;
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-label', `${btn.getAttribute('aria-label').replace(/ 계좌 (보기|숨기기)$/, '')} 계좌 보기`);
+          btn.classList.remove('is-expanded');
+        });
       });
     });
   }

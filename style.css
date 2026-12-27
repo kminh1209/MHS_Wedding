@@ -386,7 +386,6 @@ body::before {
   line-height: 2.0;
   color: var(--color-text);
 }
-.greeting-body .spacer { height: 12px; line-height: 1; }
 .greeting-en {
   font-size: 22px;
   color: var(--color-primary);
@@ -831,6 +830,41 @@ body::before {
   padding: 5px 10px;
   min-width: 0;
 }
+.acc-num.copy-btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  border-color: transparent;
+  border-radius: 5px;
+  background: #e9e9e7;
+  color: var(--color-text);
+  padding: 5px 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+.acc-num.copy-btn:hover {
+  background: #dededb;
+  color: var(--color-text);
+  border-color: transparent;
+}
+.acc-num.copy-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.acc-num.copy-btn:disabled,
+.acc-num.copy-btn:disabled:hover {
+  background: #e9e9e7;
+  border-color: transparent;
+  color: transparent;
+  cursor: default;
+}
+.acc-toggle {
+  grid-column: 2;
+  justify-self: end;
+}
+.acc-toggle.is-expanded .copy-default { opacity: 0; transform: scale(0.8); }
+.acc-toggle.is-expanded .copy-done { opacity: 1; transform: scale(1); }
 
 .copy-btn {
   position: relative;

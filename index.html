@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://letterb.barunsoncard.com/fonts/nanum-square/v1/nanum-square.css" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261227-1">
+  <link rel="stylesheet" href="style.css?v=20261227-4">
 </head>
 <body>
   <!-- 배경 모션: 꽃잎 파티클 캔버스 (prefers-reduced-motion에서는 숨김) -->
@@ -101,7 +101,6 @@
         <p class="reveal-line">겨울의 끝에서 만나는</p>
         <p class="reveal-line">따뜻한 봄처럼</p>
         <p class="reveal-line">두 사람의 사랑이 계절이 되어</p>
-        <p class="reveal-line spacer">&nbsp;</p>
         <p class="reveal-line">평생을 함께하려 합니다.</p>
         <p class="reveal-line">소중한 날, 함께하시어</p>
         <p class="reveal-line">저희의 시작을</p>
@@ -218,32 +217,26 @@
         <ul class="acc-list">
           <li>
             <p class="acc-name"><span>신랑</span><strong>강민혁</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="신랑 강민혁 계좌 정보 미등록">
-              <span class="copy-default">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                계좌 보기
-              </span>
-              <span class="copy-done" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                완료
-              </span>
+            <button type="button" class="acc-num copy-btn" id="acc-groom" data-copy="100043805733" aria-label="신랑 강민혁 계좌번호 복사" disabled>토스뱅크 100043805733</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-groom" aria-expanded="false" aria-label="신랑 강민혁 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
           <li>
             <p class="acc-name"><span>아버지</span><strong>강관두</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="강관두 계좌 정보 미등록">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
-              <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
+            <button type="button" class="acc-num copy-btn" id="acc-groom-father" data-copy="1002535081181" aria-label="강관두 계좌번호 복사" disabled>우리 1002535081181</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-groom-father" aria-expanded="false" aria-label="강관두 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
           <li>
             <p class="acc-name"><span>어머니</span><strong>이향미</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="이향미 계좌 정보 미등록">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
-              <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
+            <button type="button" class="acc-num copy-btn" id="acc-groom-mother" data-copy="264210319636" aria-label="이향미 계좌번호 복사" disabled>국민 264 21 0319636</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-groom-mother" aria-expanded="false" aria-label="이향미 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
         </ul>
@@ -254,26 +247,26 @@
         <ul class="acc-list">
           <li>
             <p class="acc-name"><span>신부</span><strong>김혜수</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="김혜수 계좌 정보 미등록">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
-              <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
+            <button type="button" class="acc-num copy-btn" id="acc-bride" data-copy="3333297190881" aria-label="김혜수 계좌번호 복사" disabled>카카오뱅크 3333297190881</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-bride" aria-expanded="false" aria-label="김혜수 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
           <li>
             <p class="acc-name"><span>아버지</span><strong>김지훈</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="김지훈 계좌 정보 미등록">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
-              <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
+            <button type="button" class="acc-num copy-btn" id="acc-bride-father" data-copy="13202240202" aria-label="김지훈 계좌번호 복사" disabled>농협 132 02 240202</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-bride-father" aria-expanded="false" aria-label="김지훈 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
           <li>
             <p class="acc-name"><span>어머니</span><strong>이현정</strong></p>
-            <p class="acc-num">은행/계좌번호 입력 예정</p>
-            <button type="button" class="copy-btn" disabled aria-label="이현정 계좌 정보 미등록">
-              <span class="copy-default"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>계좌 보기</span>
-              <span class="copy-done" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>
+            <button type="button" class="acc-num copy-btn" id="acc-bride-mother" data-copy="264210319636" aria-label="이현정 계좌번호 복사" disabled>국민 264 21 0319636</button>
+            <button type="button" class="copy-btn acc-toggle" data-account-toggle aria-controls="acc-bride-mother" aria-expanded="false" aria-label="이현정 계좌 보기">
+              <span class="copy-default">계좌 보기</span>
+              <span class="copy-done" aria-hidden="true">계좌 숨기기</span>
             </button>
           </li>
         </ul>
@@ -345,6 +338,6 @@
   <!-- 토스트 -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261227-8"></script>
+  <script src="script.js?v=20261227-9"></script>
 </body>
 </html>
